@@ -1,0 +1,3 @@
+docker image tag perl-devel:5.32.1 michaelfung/perl-devel:5.32.1
+
+docker image tag perl-rt:5.32.1 michaelfung/perl-rt:5.32.1
