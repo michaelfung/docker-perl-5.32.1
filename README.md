@@ -1,59 +1,16 @@
-# Perl 5.32.1 Env
+## Build minimal Perl run-time images with distroless base image
 
-Build perl 5.32.1 for development and runtime.
+The distroless base image to be used: **gcr.io/distroless/base-debian11**
 
-It includes mostly used libraries and modules.
 
-## Perl Language Server
+### Build base
 
-This perl module is for VS Code.
+First we need a builder environment with same OS version as the distroless
+base image.
 
-### Usage Example
+Example:
 
-You want to develop a containerized app **apns-http2**.
+    docker build -f Dockerfile.builder -t perl-builder .
 
-You create the container for the develop environment with vscode
-using these settings in `.devcontainer/devcontainer.json`:
+Or run the `build-builder` script for latest updates.
 
-```
-{
-    "name": "apns-http2-devel",
-    "image": "michaelfung/perl-devel:5.32.1",
-    "customizations": {
-        "vscode": {
-            "extensions": [
-                "richterger.perl"
-            ]
-        }
-    },
-    "runArgs": ["--name", "apns-http2-devel"],
-    "forwardPorts": [
-        8107,
-        13603
-    ],
-    "mounts": [
-        "source=/home/mike/projects/skyhm-apns-http2,target=/app,type=bind"
-    ],
-
-      "features": {
-        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
-          "version": "latest"
-        }
-      }
-}
-
-```
-
-And these settings in `.vscode/settings.json`:
-
-```
-        "perl.perlInc": [
-        "/app/local/lib/perl5",
-        "/app/lib",
-    ],
-
-    "perl.containerCmd": "docker",
-    "perl.containerMode": "exec",
-    "perl.containerName": "apns-http2-devel",
-
-```
