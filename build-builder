@@ -1,4 +1,5 @@
 LIBS=" \
+  libcrypt1 \
   libev4 \
   libffi7 \
   libzmq5 \
