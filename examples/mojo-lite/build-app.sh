@@ -1,16 +1,18 @@
+#!/bin/bash
+
 LIBS=" \
-  libcrypt1 \
   libev4 \
   libffi7 \
   libzmq5 \
   libssl1.1 \
   libnss3 \
-  zlib1g \
   libsqlite3-0 \
   libyaml-0-2 \
   libuv1"
 
-docker build -f Dockerfile.builder \
+docker build \
   --build-arg LIBS="${LIBS}" \
   --build-arg CPANM_OPTS="-M http://main-pc.lan:8302" \
-  --target builder -t perl-builder-5.32.1 .
+  --build-arg script=app/mojo-lite.pl \
+  --target app \
+  -t distroless-mojolite .
