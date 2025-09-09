@@ -2,7 +2,7 @@ use v5.25;
 use warnings;
 
 use Text::CSV_XS qw(csv);
-use JSON;
+use Cpanel::JSON::XS;
 
 my $f = 'work.csv';
 {
@@ -23,5 +23,5 @@ for my $row (@$csv_aoa) {
     push @table, \%row;
 }
 
-my $json = JSON->new->pretty;
+my $json = Cpanel::JSON::XS->new->pretty(1);
 say $json->encode(\@table);

@@ -1,0 +1,11 @@
+requires 'Modern::Perl';
+requires 'Data::Printer';
+requires 'EV';
+requires 'AnyEvent';
+requires 'Net::DNS';
+requires 'Net::DNS::Native';
+requires 'IO::Socket::Socks';
+requires 'IO::Socket::SSL';
+requires 'Future::AsyncAwait';
+requires 'Cpanel::JSON::XS';
+requires 'Mojolicious';

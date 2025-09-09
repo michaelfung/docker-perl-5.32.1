@@ -34,10 +34,10 @@ RUN set -eux; \
     local_script="/tmp/${s##*/}"; \
     pp --compile -o exe "$local_script";
 
-# Debug:
-FROM gcr.io/distroless/base-debian11:debug AS app
+# Allow shell access for debug:
+#FROM gcr.io/distroless/base-debian11:debug AS app
 # or, for production:
-#FROM gcr.io/distroless/base-debian11
+FROM gcr.io/distroless/base-debian11 AS app
 
 # Copy libraries
 COPY --from=build-env /dpkg /

@@ -1,2 +1,2 @@
 requires "Text::CSV_XS";
-requires "JSON";
+requires "Cpanel::JSON::XS";
