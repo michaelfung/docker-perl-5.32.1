@@ -9,7 +9,7 @@ use Mojo::Server::Daemon;
 use Getopt::Long;
 
 our $start_time = time();
-our $access_total = 0;
+our $request_total = 0;
 my $ua = Mojo::UserAgent->new;
 my $hko_url = 'https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en';
 my $listen_addr = "127.0.0.1";
@@ -23,7 +23,12 @@ GetOptions (
 
 my $server = Mojo::Server::Daemon->new(app => app, listen => [qq{http://$listen_addr:$port}]);
 
-$server->on(request => sub ($server, $tx) { $access_total++; });
+#$server->on(request => sub ($server, $tx) { $request_total++; });
+
+app->hook(around_dispatch => sub ($next, $c) {
+    $request_total++;
+    $next->();
+});
 
 # Render template "index.html.ep" from the DATA section
 get '/' => sub ($c) {
@@ -72,9 +77,9 @@ get '/metrics' => sub($c) {
         qq{# HELP uptime Mojo sample app uptime in seconds
         # TYPE uptime gauge
         uptime $uptime
-        # HELP access_total Total number of hits to this app
-        # TYPE access_total counter
-        access_total $access_total
+        # HELP request_total Total number of hits to this app
+        # TYPE request_total counter
+        request_total $request_total
         # HELP pressure Random number to test gauge
         # TYPE pressure gauge
         pressure $ran_pressure
@@ -89,7 +94,6 @@ get '/metrics' => sub($c) {
 };
 
 $server->start;
-
 Mojo::IOLoop->start unless Mojo::IOLoop->is_running;
 
 __DATA__
